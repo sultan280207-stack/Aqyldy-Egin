@@ -1,0 +1,42 @@
+// Merge this match into the existing match /b/{bucket}/o block.
+match /farmVideos/{owner}/{postId}/{slot} {
+  function isOwner() {
+    return request.auth != null && request.auth.uid == owner;
+  }
+
+  function publicationPath() {
+    return /databases/(default)/documents/farmVideos/$(postId);
+  }
+
+  function video() {
+    return request.resource.size <= 48 * 1024 * 1024
+      && request.resource.contentType in ['video/mp4', 'video/quicktime'];
+  }
+
+  function attachment() {
+    return request.resource.size <= 12 * 1024 * 1024
+      && request.resource.contentType in [
+        'application/pdf', 'application/msword', 'application/vnd.ms-excel',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+        'image/jpeg', 'image/png', 'image/webp', 'text/plain', 'text/csv'
+      ];
+  }
+
+  function visibleSlot() {
+    let post = firestore.get(publicationPath()).data;
+    return post.owner == owner && (
+      slot == '0' || (slot == '1' && post.attachments.size() >= 1)
+      || (slot == '2' && post.attachments.size() >= 2)
+      || (slot == '3' && post.attachments.size() >= 3));
+  }
+
+  allow get: if request.auth != null && visibleSlot();
+  allow create, update: if isOwner()
+    && postId.matches('^[0-9a-f]{32}$')
+    && !firestore.exists(publicationPath())
+    && request.resource.size > 0
+    && (slot == '0' ? video() : slot in ['1', '2', '3'] && attachment());
+  allow delete: if isOwner() && !firestore.exists(publicationPath());
+}

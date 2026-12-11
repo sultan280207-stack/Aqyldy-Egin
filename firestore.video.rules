@@ -1,0 +1,72 @@
+// Merge into the existing match /databases/{database}/documents block.
+match /farmVideos/{postId} {
+  function signedIn() {
+    return request.auth != null;
+  }
+
+  function owns(data) {
+    return signedIn() && data.owner == request.auth.uid;
+  }
+
+  function text(value, min, max) {
+    return value is string && value.size() >= min && value.size() <= max;
+  }
+
+  function attachmentName(name) {
+    return text(name, 1, 140)
+      && name.matches('(?i)^[^/]+[.](pdf|doc|docx|xls|xlsx|pptx|jpg|jpeg|png|webp|txt|csv)$');
+  }
+
+  function valid(data) {
+    let fields = ['owner', 'title', 'description', 'author', 'category', 'published', 'video', 'attachments'];
+    return postId.matches('^[0-9a-f]{32}$')
+      && data.keys().hasAll(fields) && data.keys().hasOnly(fields)
+      && text(data.title, 1, 100) && text(data.description, 0, 1200)
+      && text(data.author, 1, 60)
+      && data.category is int && data.category >= 0 && data.category <= 8
+      && data.published is int && data.published > 0 && data.published < 253402300800000
+      && text(data.video, 1, 140)
+      && data.video.matches('(?i)^[^/]+[.](mp4|mov)$')
+      && data.attachments is list && data.attachments.size() <= 3
+      && (data.attachments.size() < 1 || attachmentName(data.attachments[0]))
+      && (data.attachments.size() < 2 || attachmentName(data.attachments[1]))
+      && (data.attachments.size() < 3 || attachmentName(data.attachments[2]));
+  }
+
+  function published() {
+    return exists(/databases/$(database)/documents/farmVideos/$(postId));
+  }
+
+  allow get: if true;
+  allow list: if request.query.limit <= 12;
+  allow create: if owns(request.resource.data) && valid(request.resource.data)
+    && request.resource.data.published <= request.time.toMillis() + 300000;
+  allow update: if owns(resource.data) && owns(request.resource.data)
+    && request.resource.data.diff(resource.data).affectedKeys()
+         .hasOnly(['title', 'description', 'author', 'category'])
+    && valid(request.resource.data);
+  allow delete: if owns(resource.data);
+
+  match /comments/{commentId} {
+    allow get: if published();
+    allow list: if published() && request.query.limit <= 50;
+    allow create: if published() && owns(request.resource.data)
+      && request.resource.data.keys().hasOnly(['owner', 'author', 'text', 'published'])
+      && text(request.resource.data.author, 1, 60) && text(request.resource.data.text, 1, 500)
+      && request.resource.data.published is int && request.resource.data.published > 0
+      && request.resource.data.published <= request.time.toMillis() + 300000;
+    allow delete: if owns(resource.data);
+  }
+
+  match /likes/{userId} {
+    allow get, delete: if signedIn() && request.auth.uid == userId;
+    allow create, update: if published() && owns(request.resource.data)
+      && request.auth.uid == userId && request.resource.data.keys().hasOnly(['owner']);
+  }
+
+  match /reports/{userId} {
+    allow create, update: if published() && owns(request.resource.data)
+      && request.auth.uid == userId && request.resource.data.keys().hasOnly(['owner', 'reason'])
+      && text(request.resource.data.reason, 1, 300);
+  }
+}

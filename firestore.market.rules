@@ -1,0 +1,52 @@
+// Merge these match blocks into match /databases/{database}/documents.
+match /marketListings/{listingId} {
+  function owns(listing) {
+    return request.auth != null && listing.owner == request.auth.uid;
+  }
+
+  function valid(listing) {
+    let fields = [
+      'owner', 'title', 'description', 'category', 'price', 'quantity',
+      'unit', 'location', 'phone', 'delivery', 'bargain', 'sold',
+      'published', 'revision', 'photoCount'
+    ];
+    return listing.keys().hasAll(fields) && listing.keys().hasOnly(fields)
+          && listingId.matches('^[0-9a-f]{32}$')
+          && listing.title is string && listing.title.size() > 0 && listing.title.size() <= 100
+          && listing.description is string && listing.description.size() > 0 && listing.description.size() <= 3000
+          && listing.category is int && listing.category >= 0 && listing.category <= 8
+          && listing.price is int && listing.price > 0 && listing.price <= 1000000000000
+          && listing.quantity is number && listing.quantity > 0 && listing.quantity <= 1000000000
+          && listing.unit is int && listing.unit >= 0 && listing.unit <= 4
+          && listing.location is string && listing.location.size() > 0 && listing.location.size() <= 100
+          && listing.phone is string && listing.phone.matches('^[+][1-9][0-9]{7,14}$')
+          && listing.delivery is bool && listing.bargain is bool && listing.sold is bool
+          && listing.published is int && listing.published > 0 && listing.published < 253402300800000
+          && listing.revision is string && listing.revision.matches('^[0-9a-f]{32}$')
+          && listing.photoCount is int && listing.photoCount >= 1 && listing.photoCount <= 5;
+  }
+
+  allow get: if resource.data.sold == false || owns(resource.data);
+  allow list: if resource.data.sold == false;
+  allow create: if owns(request.resource.data) && valid(request.resource.data);
+  allow update: if owns(resource.data) && owns(request.resource.data) && valid(request.resource.data);
+  allow delete: if request.auth != null && (resource == null || owns(resource.data));
+
+  match /photos/{slot} {
+    function parentPath() {
+      return /databases/$(database)/documents/marketListings/$(listingId);
+    }
+
+    allow get: if get(parentPath()).data.sold == false
+      && resource.data.revision == get(parentPath()).data.revision;
+    allow create, update: if slot in ['0', '1', '2', '3', '4']
+      && owns(getAfter(parentPath()).data)
+      && request.resource.data.keys().hasOnly(['image', 'revision'])
+      && request.resource.data.revision == getAfter(parentPath()).data.revision
+      && request.resource.data.image is bytes
+      && request.resource.data.image.size() > 0
+      && request.resource.data.image.size() <= 204800;
+    allow delete: if request.auth != null
+      && (resource == null || owns(get(parentPath()).data));
+  }
+}

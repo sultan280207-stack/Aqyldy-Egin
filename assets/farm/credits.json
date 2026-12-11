@@ -1,0 +1,237 @@
+{
+  "cow": {
+    "author": "Kim Hansen",
+    "url": "https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "asset": "cow.jpg",
+    "title": "Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg",
+    "license": "CC BY-SA 3.0",
+    "modified": true
+  },
+  "sheep": {
+    "author": "Keith Weller",
+    "url": "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg",
+    "licenseUrl": null,
+    "asset": "sheep.jpg",
+    "title": "Flock_of_sheep.jpg",
+    "license": "Public domain",
+    "modified": true
+  },
+  "horse": {
+    "author": "Nokota_Horses.jpg: François Marchal\nderivative work: Dana boomer (talk)",
+    "url": "https://commons.wikimedia.org/wiki/File:Nokota_Horses_cropped.jpg",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "asset": "horse.jpg",
+    "title": "Nokota_Horses_cropped.jpg",
+    "license": "CC BY-SA 3.0",
+    "modified": true
+  },
+  "goat": {
+    "author": "Kuebi = Armin Kübelbeck",
+    "url": "https://commons.wikimedia.org/wiki/File:Hausziege_04.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "asset": "goat.jpg",
+    "title": "Hausziege_04.jpg",
+    "license": "CC BY-SA 3.0",
+    "modified": true
+  },
+  "camel": {
+    "author": "Jjron",
+    "url": "https://commons.wikimedia.org/wiki/File:07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "asset": "camel.jpg",
+    "title": "07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg",
+    "license": "CC BY-SA 3.0",
+    "modified": true
+  },
+  "field": {
+    "author": "Pexels",
+    "url": "https://www.pexels.com/photo/aerial-view-of-a-tractor-on-a-grassy-field-12915434/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "asset": "field.jpg",
+    "title": "Aerial View of a Tractor on a Grassy Field",
+    "license": "Pexels License"
+  },
+  "tractor": {
+    "author": "Pexels",
+    "url": "https://www.pexels.com/photo/tractor-with-hay-on-field-2257447/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "asset": "tractor.jpg",
+    "title": "Tractor with Hay on Field",
+    "license": "Pexels License"
+  },
+  "poultry": {
+    "author": "Aditya Tma",
+    "url": "https://www.pexels.com/photo/selective-focus-photo-of-a-brown-hen-looking-at-her-chicks-9264906/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "asset": "poultry.jpg",
+    "title": "Selective Focus Photo of a Brown Hen Looking at Her Chicks",
+    "license": "Pexels License"
+  },
+  "wheat": {
+    "author": "Chaos Tyrone",
+    "url": "https://www.pexels.com/photo/field-of-wheat-23391538/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "asset": "wheat.jpg",
+    "title": "Field of Wheat",
+    "license": "Pexels License"
+  },
+  "barley": {
+    "author": "Christina & Peter",
+    "url": "https://www.pexels.com/photo/close-up-of-barley-ears-in-a-field-32602419/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "asset": "barley.jpg",
+    "title": "Close-up of Barley Ears in a Field",
+    "license": "Pexels License"
+  },
+  "corn": {
+    "author": "Lina Kivaka",
+    "url": "https://www.pexels.com/photo/close-up-shot-of-plants-in-a-farm-13054497/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "asset": "corn.jpg",
+    "title": "Close-Up Shot of Plants in a Farm",
+    "license": "Pexels License"
+  },
+  "sunflower": {
+    "author": "Susanne Jutzeler, suju-foto",
+    "url": "https://www.pexels.com/photo/shallow-focus-photography-of-yellow-sunflower-field-under-sunny-sky-1169084/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "asset": "sunflower.jpg",
+    "title": "Shallow Focus Photography of Yellow Sunflower Field",
+    "license": "Pexels License"
+  },
+  "oats": {
+    "author": "Matt Lavin",
+    "url": "https://commons.wikimedia.org/wiki/File:Avena_sativa_-_common_oat.jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "asset": "oats.jpg",
+    "title": "Avena sativa - common oat.jpg",
+    "license": "CC BY-SA 2.0",
+    "modified": true
+  },
+  "alfalfa": {
+    "author": "Matt Lavin from Bozeman, Montana, USA",
+    "url": "https://commons.wikimedia.org/wiki/File:Medicago_sativa_-_alfalfa_-_Flickr_-_Matt_Lavin_(1).jpg",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "asset": "alfalfa.jpg",
+    "title": "Medicago sativa - alfalfa - Flickr - Matt Lavin (1).jpg",
+    "license": "CC BY-SA 2.0",
+    "modified": true
+  },
+  "potato": {
+    "author": "Pexels",
+    "url": "https://www.pexels.com/photo/fresh-potato-crops-on-the-ground-14111821/",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "asset": "potato.jpg",
+    "title": "Fresh Potato Crops on the Ground",
+    "license": "Pexels License"
+  },
+  "grass": {
+    "author": "(c) Roman A. Lagazyuk (Роман А. Лагазюк), some rights reserved (CC BY)",
+    "url": "https://www.inaturalist.org/photos/768064121",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "asset": "grass.jpg",
+    "title": "Phleum pratense",
+    "license": "CC BY 4.0"
+  },
+  "apple": {
+    "asset": "guide-apple.jpg",
+    "generated": true
+  },
+  "pear": {
+    "asset": "guide-pear.jpg",
+    "generated": true
+  },
+  "cherry": {
+    "asset": "guide-cherry.jpg",
+    "generated": true
+  },
+  "plum": {
+    "asset": "guide-plum.jpg",
+    "generated": true
+  },
+  "apricot": {
+    "asset": "guide-apricot.jpg",
+    "generated": true
+  },
+  "birch": {
+    "asset": "guide-birch.jpg",
+    "generated": true
+  },
+  "poplar": {
+    "asset": "guide-poplar.jpg",
+    "generated": true
+  },
+  "maple": {
+    "asset": "guide-maple.jpg",
+    "generated": true
+  },
+  "tomato": {
+    "asset": "guide-tomato.jpg",
+    "generated": true
+  },
+  "cucumber": {
+    "asset": "guide-cucumber.jpg",
+    "generated": true
+  },
+  "carrot": {
+    "asset": "guide-carrot.jpg",
+    "generated": true
+  },
+  "cabbage": {
+    "asset": "guide-cabbage.jpg",
+    "generated": true
+  },
+  "pepper": {
+    "asset": "guide-pepper.jpg",
+    "generated": true
+  },
+  "beet": {
+    "asset": "guide-beet.jpg",
+    "generated": true
+  },
+  "dill": {
+    "asset": "guide-dill.jpg",
+    "generated": true
+  },
+  "parsley": {
+    "asset": "guide-parsley.jpg",
+    "generated": true
+  },
+  "onion": {
+    "asset": "guide-onion.jpg",
+    "generated": true
+  },
+  "strawberry": {
+    "asset": "guide-strawberry.jpg",
+    "generated": true
+  },
+  "raspberry": {
+    "asset": "guide-raspberry.jpg",
+    "generated": true
+  },
+  "blackcurrant": {
+    "asset": "guide-blackcurrant.jpg",
+    "generated": true
+  },
+  "timothy": {
+    "asset": "guide-timothy.jpg",
+    "generated": true
+  },
+  "clover": {
+    "asset": "guide-clover.jpg",
+    "generated": true
+  },
+  "brome": {
+    "asset": "guide-brome.jpg",
+    "generated": true
+  },
+  "bull": {
+    "asset": "guide-bull.jpg",
+    "generated": true
+  },
+  "ram": {
+    "asset": "guide-ram.jpg",
+    "generated": true
+  }
+}
